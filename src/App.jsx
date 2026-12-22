@@ -1,4 +1,5 @@
 import Header from './components/Header.jsx'
+import Counter from './components/Counter.jsx'
 import './App.css'
 
 const featureModules = import.meta.glob('./features/*.jsx', { eager: true })
@@ -14,6 +15,7 @@ function App() {
     <div className="app-shell">
       <Header />
       <main className="widget-grid">
+        <Counter />
         {features.map(({ name, Component }) => (
           <Component key={name} />
         ))}
