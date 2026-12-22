@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './NotesList.css'
 
 function NotesList() {
   const [text, setText] = useState('')
