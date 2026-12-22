@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import './ThemeToggle.css'
 
 function ThemeToggle() {
   const [theme, setTheme] = useState('light')
