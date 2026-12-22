@@ -1,0 +1,35 @@
+import { useState } from 'react'
+
+function NotesList() {
+  const [text, setText] = useState('')
+  const [notes, setNotes] = useState(['Try Create a merge commit', 'Try Squash and merge'])
+
+  const handleAdd = (event) => {
+    event.preventDefault()
+    const trimmed = text.trim()
+    if (!trimmed) return
+    setNotes((current) => [...current, trimmed])
+  }
+
+  return (
+    <section className="card notes-card">
+      <h2>Quik Notes</h2>
+      <form className="notes-form" onSubmit={handleAdd}>
+        <input
+          type="text"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          placeholder="Add a quick note..."
+        />
+        <button type="submit">Add</button>
+      </form>
+      <ul className="notes-list">
+        {notes.map((note, index) => (
+          <li key={`${note}-${index}`}>{note}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default NotesList
