@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react'
 import './ThemeToggle.css'
 
+const STORAGE_KEY = 'git-merge-lab-theme'
+
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'light'
+  return window.localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+}
+
 function ThemeToggle() {
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    window.localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 
   const handleToggle = () => {
