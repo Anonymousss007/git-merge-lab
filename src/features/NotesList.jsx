@@ -9,11 +9,16 @@ function NotesList() {
     const trimmed = text.trim()
     if (!trimmed) return
     setNotes((current) => [...current, trimmed])
+    setText('')
+  }
+
+  const handleDelete = (targetIndex) => {
+    setNotes((current) => current.filter((_, index) => index !== targetIndex))
   }
 
   return (
     <section className="card notes-card">
-      <h2>Quik Notes</h2>
+      <h2>Quick Notes</h2>
       <form className="notes-form" onSubmit={handleAdd}>
         <input
           type="text"
@@ -25,7 +30,17 @@ function NotesList() {
       </form>
       <ul className="notes-list">
         {notes.map((note, index) => (
-          <li key={`${note}-${index}`}>{note}</li>
+          <li key={`${note}-${index}`} className="notes-item">
+            <span>{note}</span>
+            <button
+              type="button"
+              className="notes-delete"
+              onClick={() => handleDelete(index)}
+              aria-label={`Delete ${note}`}
+            >
+              Remove
+            </button>
+          </li>
         ))}
       </ul>
     </section>
