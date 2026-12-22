@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './QuoteCard.css'
 
 const TIPS = [
   'Merge commits keep the full branch topology and PR boundary intact.',
